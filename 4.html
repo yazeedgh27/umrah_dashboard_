@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقارنة مؤشرات العمرة بين موسمي 1446 و1447 هـ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #FAF7F2;
+            color: #2D2D2D;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .accent-bg { background-color: #D6A461; }
+        .accent-text { color: #D6A461; }
+        .border-gold { border-color: #E8E2D9; }
+        canvas { max-width: 100%; }
+    </style>
+</head>
+<body class="antialiased pb-10">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gold px-8 py-10 flex justify-center items-center sticky top-0 z-50 shadow-sm">
+        <h1 class="text-2xl md:text-3xl font-black tracking-tight text-center">
+            مقارنة مؤشرات العمرة بين موسمي 1446 و1447 هـ
+        </h1>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        
+        <!-- المؤشرات الرقمية الكلية -->
+        <div class="mb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1.5 h-6 accent-bg rounded-full"></div>
+                <h2 class="text-lg font-bold">المؤشرات الرقمية الكلية</h2>
+            </div>
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- التأشيرات المصدرة -->
+                <div class="p-8 bg-white rounded-2xl border border-stone-200 shadow-sm relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-[10px] font-bold text-stone-400 uppercase tracking-widest text-wrap">عدد التأشيرات المصدرة</span>
+                        <span class="text-[10px] font-black px-2 py-1 rounded-md border bg-emerald-50 text-emerald-700 border-emerald-100">+14.76%</span>
+                    </div>
+                    <div class="text-3xl font-black tracking-tighter leading-none mb-2">8,787,492</div>
+                    <div class="text-[11px] text-stone-500 font-bold bg-stone-50 px-2 py-1 rounded inline-block tracking-tight">موسم 1446: <span class="text-stone-800">7,657,163</span></div>
+                    <div class="absolute bottom-0 right-0 h-1 w-full accent-bg"></div>
+                </div>
+                <!-- الداخلين -->
+                <div class="p-8 bg-white rounded-2xl border border-stone-200 shadow-sm relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-[10px] font-bold text-stone-400 uppercase tracking-widest text-wrap">المعتمرين الذين دخلوا</span>
+                        <span class="text-[10px] font-black px-2 py-1 rounded-md border bg-emerald-50 text-emerald-700 border-emerald-100">+17.38%</span>
+                    </div>
+                    <div class="text-3xl font-black tracking-tighter leading-none mb-2">8,108,158</div>
+                    <div class="text-[11px] text-stone-500 font-bold bg-stone-50 px-2 py-1 rounded inline-block tracking-tight">موسم 1446: <span class="text-stone-800">6,907,552</span></div>
+                    <div class="absolute bottom-0 right-0 h-1 w-full accent-bg"></div>
+                </div>
+                <!-- الخارجين -->
+                <div class="p-8 bg-white rounded-2xl border border-stone-200 shadow-sm relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-[10px] font-bold text-stone-400 uppercase tracking-widest text-wrap">المعتمرين الذين خرجوا</span>
+                        <span class="text-[10px] font-black px-2 py-1 rounded-md border bg-emerald-50 text-emerald-700 border-emerald-100">+22.01%</span>
+                    </div>
+                    <div class="text-3xl font-black tracking-tighter leading-none mb-2">7,187,211</div>
+                    <div class="text-[11px] text-stone-500 font-bold bg-stone-50 px-2 py-1 rounded inline-block tracking-tight">موسم 1446: <span class="text-stone-800">5,890,555</span></div>
+                    <div class="absolute bottom-0 right-0 h-1 w-full accent-bg"></div>
+                </div>
+                <!-- المتبقون -->
+                <div class="p-8 bg-white rounded-2xl border border-stone-200 shadow-sm relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-[10px] font-bold text-stone-400 uppercase tracking-widest">المتبقون</span>
+                        <span class="text-[10px] font-black px-2 py-1 rounded-md border bg-rose-50 text-rose-700 border-rose-100">-9.44%</span>
+                    </div>
+                    <div class="text-3xl font-black tracking-tighter leading-none mb-2">920,947</div>
+                    <div class="text-[11px] text-stone-500 font-bold bg-stone-50 px-2 py-1 rounded inline-block tracking-tight">موسم 1446: <span class="text-stone-800">1,016,997</span></div>
+                    <div class="absolute bottom-0 right-0 h-1 w-full accent-bg"></div>
+                </div>
+            </section>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-12">
+            <!-- تحليل المقارنة التشغيلية -->
+            <div class="lg:col-span-8 bg-white p-10 rounded-3xl border border-stone-200 shadow-sm">
+                <div class="flex justify-between items-center mb-12">
+                    <h3 class="text-lg font-black">تحليل المقارنة التشغيلية</h3>
+                    <div class="flex gap-4 text-[10px] font-bold">
+                        <div class="flex items-center gap-2"><div class="w-3 h-3 bg-stone-200 rounded-sm"></div> موسم 1446</div>
+                        <div class="flex items-center gap-2 accent-text"><div class="w-3 h-3 rounded-sm accent-bg"></div> موسم 1447</div>
+                    </div>
+                </div>
+                <div class="h-[400px]">
+                    <canvas id="mainFlowChart"></canvas>
+                </div>
+            </div>
+
+            <!-- نسب الأداء والكفاءة -->
+            <div class="lg:col-span-4 bg-white p-8 rounded-3xl border border-stone-200 shadow-sm flex flex-col">
+                <h3 class="text-sm font-black mb-10 border-r-4 accent-border pr-3 uppercase tracking-widest" style="border-color: #D6A461;">نسب الأداء والكفاءة</h3>
+                <div class="space-y-12 flex-1">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold text-stone-500">نسبة الدخول إلى عدد التأشيرات</span>
+                            <span class="text-sm font-black">92.27%</span>
+                        </div>
+                        <div class="h-2 bg-[#FAF7F2] rounded-full overflow-hidden flex flex-row-reverse border border-[#E8E2D9]">
+                            <div class="h-full accent-bg" style="width: 92.27%"></div>
+                        </div>
+                        <div class="flex justify-between items-center mt-3">
+                            <span class="text-[10px] text-stone-500 font-bold bg-stone-50 px-2 py-0.5 rounded border border-stone-100 shadow-sm">موسم 1446: <span class="text-stone-800">90.21%</span></span>
+                            <span class="text-[10px] font-bold text-emerald-600">+2.06%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold text-stone-500">نسبة الخروج إلى الدخول</span>
+                            <span class="text-sm font-black">88.64%</span>
+                        </div>
+                        <div class="h-2 bg-[#FAF7F2] rounded-full overflow-hidden flex flex-row-reverse border border-[#E8E2D9]">
+                            <div class="h-full accent-bg" style="width: 88.64%"></div>
+                        </div>
+                        <div class="flex justify-between items-center mt-3">
+                            <span class="text-[10px] text-stone-500 font-bold bg-stone-50 px-2 py-0.5 rounded border border-stone-100 shadow-sm">موسم 1446: <span class="text-stone-800">85.28%</span></span>
+                            <span class="text-[10px] font-bold text-emerald-600">+3.36%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold text-stone-500">حصة أكبر 15 شركة</span>
+                            <span class="text-sm font-black">25.05%</span>
+                        </div>
+                        <div class="h-2 bg-[#FAF7F2] rounded-full overflow-hidden flex flex-row-reverse border border-[#E8E2D9]">
+                            <div class="h-full accent-bg" style="width: 25.05%"></div>
+                        </div>
+                        <div class="flex justify-between items-center mt-3">
+                            <span class="text-[10px] text-stone-500 font-bold bg-stone-50 px-2 py-0.5 rounded border border-stone-100 shadow-sm">موسم 1446: <span class="text-stone-800">38.36%</span></span>
+                            <span class="text-[10px] font-bold text-rose-600">-13.31%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- تحليل الإقامة الممتدة ومتوسطات مدة البقاء -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-12">
+            <!-- تحليل الإقامة الممتدة (فئات) -->
+            <div class="bg-white p-10 rounded-3xl border border-stone-200 shadow-sm">
+                <div class="flex justify-between items-center mb-10">
+                    <h3 class="text-sm font-black flex items-center gap-2">
+                        تحليل الإقامة الممتدة
+                    </h3>
+                    <div class="flex gap-4 text-[10px] font-bold">
+                        <div class="flex items-center gap-2"><div class="w-2.5 h-2.5 bg-stone-200 rounded-sm"></div> موسم 1446</div>
+                        <div class="flex items-center gap-2 accent-text"><div class="w-2.5 h-2.5 rounded-sm accent-bg"></div> موسم 1447</div>
+                    </div>
+                </div>
+                <div class="h-64">
+                    <canvas id="stayThresholdChart"></canvas>
+                </div>
+            </div>
+
+            <!-- متوسطات الإقامة (مدققة) -->
+            <div class="bg-white p-10 rounded-3xl border border-stone-200 shadow-sm flex flex-col justify-center">
+                <h3 class="text-sm font-black mb-8 uppercase tracking-widest">متوسطات مدة البقاء</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Card General -->
+                    <div class="p-8 bg-[#FAF7F2] rounded-2xl border border-[#E8E2D9]">
+                        <p class="text-[9px] font-black text-stone-400 uppercase mb-2">المتوسط العام (يوم)</p>
+                        <div class="text-3xl font-black mb-1">14.78</div>
+                        <div class="flex justify-between text-[10px] font-bold border-t border-stone-100 pt-2">
+                            <span class="text-stone-500">موسم 1446: <span class="text-stone-800">15.11</span></span>
+                            <span class="text-rose-600 font-black">-0.33</span>
+                        </div>
+                    </div>
+                    <!-- Card Yemen -->
+                    <div class="p-8 bg-stone-900 text-white rounded-2xl shadow-inner">
+                        <p class="text-[9px] font-bold text-stone-500 uppercase mb-2">الجنسية اليمنية (يوم)</p>
+                        <div class="text-3xl font-black mb-1 accent-text">53.19</div>
+                        <div class="flex justify-between text-[10px] font-bold border-t border-stone-800 pt-2">
+                            <span class="text-stone-400">موسم 1446: <span class="text-stone-100">50.08</span></span>
+                            <span class="text-emerald-500 font-black">+3.11</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الأداء اليومي والمتأخرين -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+            <!-- المتأخرين عن المغادرة (تعديل بناءً على طلبك) -->
+            <div class="lg:col-span-1 bg-white p-10 rounded-3xl border border-stone-200 shadow-sm">
+                <h3 class="text-sm font-black mb-8 border-r-4 accent-border pr-3 uppercase tracking-widest" style="border-color: #D6A461;">المتأخرين عن المغادرة</h3>
+                <div class="space-y-8">
+                    <!-- متأخرين وغادروا -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-stone-500">متأخرين وغادروا</span>
+                            <span class="text-lg font-black text-stone-800">706</span>
+                        </div>
+                        <div class="flex justify-between items-center text-[10px] font-bold">
+                            <span class="text-stone-400 bg-stone-50 px-1.5 py-0.5 rounded">موسم 1446: 963</span>
+                            <span class="text-rose-600">-26.69%</span>
+                        </div>
+                    </div>
+                    <!-- متأخرين ومتبقين -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-stone-500">متأخرين ومتبقين</span>
+                            <span class="text-lg font-black text-stone-800">1,963</span>
+                        </div>
+                        <div class="flex justify-between items-center text-[10px] font-bold">
+                            <span class="text-stone-400 bg-stone-50 px-1.5 py-0.5 rounded">موسم 1446: 5,358</span>
+                            <span class="text-rose-600">-63.36%</span>
+                        </div>
+                    </div>
+                    <!-- لكل 10 آلاف -->
+                    <div class="pt-4 border-t border-stone-50">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-stone-500">معدل الحالات لكل 10 آلاف</span>
+                            <span class="text-lg font-black text-stone-800">2.42</span>
+                        </div>
+                        <div class="flex justify-between items-center text-[10px] font-bold">
+                            <span class="text-stone-400 bg-stone-50 px-1.5 py-0.5 rounded">موسم 1446: 7.76</span>
+                            <span class="text-rose-600">-68.79%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- متوسط الأداء اليومي -->
+            <div class="lg:col-span-2 bg-white p-10 rounded-3xl border border-stone-200 shadow-sm">
+                <h3 class="text-sm font-black mb-10 border-r-4 accent-border pr-3 uppercase tracking-widest" style="border-color: #D6A461;">متوسط الأداء اليومي (مقارنة)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Daily Visa -->
+                    <div class="p-6 bg-stone-50 rounded-2xl border border-stone-100 text-center">
+                        <p class="text-[10px] font-bold text-stone-400 uppercase mb-3">إصدار التأشيرات</p>
+                        <p class="text-2xl font-black text-stone-800">45,050</p>
+                        <div class="mt-4 pt-4 border-t border-stone-200">
+                             <p class="text-[9px] text-stone-400 font-bold uppercase">موسم 1446</p>
+                             <p class="text-sm font-black opacity-40">71,395</p>
+                             <p class="text-[9px] font-bold text-rose-500 mt-1">-36.9%</p>
+                        </div>
+                    </div>
+                    <!-- Daily Entry -->
+                    <div class="p-6 bg-stone-50 rounded-2xl border border-stone-100 text-center">
+                        <p class="text-[10px] font-bold text-stone-400 uppercase mb-3">الدخول اليومي</p>
+                        <p class="text-2xl font-black text-stone-800">62,240</p>
+                        <div class="mt-4 pt-4 border-t border-stone-200">
+                             <p class="text-[9px] text-stone-400 font-bold uppercase">موسم 1446</p>
+                             <p class="text-sm font-black opacity-40">65,036</p>
+                             <p class="text-[9px] font-bold text-rose-500 mt-1">-4.3%</p>
+                        </div>
+                    </div>
+                    <!-- Daily Exit -->
+                    <div class="p-6 bg-stone-50 rounded-2xl border border-stone-100 text-center">
+                        <p class="text-[10px] font-bold text-stone-400 uppercase mb-3">الخروج اليومي</p>
+                        <p class="text-2xl font-black text-stone-800">41,861</p>
+                        <div class="mt-4 pt-4 border-t border-stone-200">
+                             <p class="text-[9px] text-stone-400 font-bold uppercase">موسم 1446</p>
+                             <p class="text-sm font-black opacity-40">52,215</p>
+                             <p class="text-[9px] font-bold text-rose-500 mt-1">-19.8%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-8 py-16 text-center border-t border-gold mt-12">
+        <div class="flex flex-col items-center gap-4">
+            <div class="inline-flex items-center gap-3 px-6 py-4 bg-white border border-stone-200 rounded-2xl shadow-sm">
+                <div class="w-3 h-3 rounded-full accent-bg"></div>
+                <span class="text-sm font-bold text-stone-800 uppercase">إعداد المتدرب يزيد الغامدي • وكالة التخطيط والتحول الرقمي</span>
+            </div>
+            <span class="text-[10px] font-black text-stone-300 uppercase tracking-[0.4em]">Integrated Business Intelligence System 2025</span>
+        </div>
+    </footer>
+
+    <script>
+        Chart.register(ChartDataLabels);
+
+        const ctxMain = document.getElementById('mainFlowChart').getContext('2d');
+        new Chart(ctxMain, {
+            type: 'bar',
+            data: {
+                labels: ['التأشيرات', 'الداخلين', 'الخارجين', 'المتبقون'],
+                datasets: [
+                    {
+                        label: '1446',
+                        data: [7657163, 6907552, 5890555, 1016997],
+                        backgroundColor: '#EAE7E2',
+                        borderRadius: 6,
+                        barThickness: 40
+                    },
+                    {
+                        label: '1447',
+                        data: [8787492, 8108158, 7187211, 920947],
+                        backgroundColor: '#D6A461',
+                        borderRadius: 6,
+                        barThickness: 40
+                    }
+                ]
+            },
+            options: {
+                animation: false,
+                responsive: true,
+                maintainAspectRatio: false,
+                layout: { padding: { top: 60 } }, 
+                plugins: {
+                    legend: { display: false },
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'top',
+                        offset: 4,
+                        textAlign: 'center',
+                        formatter: (val) => val.toLocaleString('en-US'),
+                        font: { weight: 'bold', size: 10 },
+                        color: (context) => context.datasetIndex === 0 ? '#A8A29E' : '#D6A461'
+                    }
+                },
+                scales: {
+                    y: { display: false, grace: '30%' },
+                    x: {
+                        grid: { display: false },
+                        border: { display: false },
+                        ticks: { font: { weight: 'bold', size: 12 }, color: '#2D2D2D' }
+                    }
+                }
+            }
+        });
+
+        const ctxStay = document.getElementById('stayThresholdChart').getContext('2d');
+        new Chart(ctxStay, {
+            type: 'bar',
+            data: {
+                labels: ['مدة البقاء < 70 يوم', 'مدة البقاء < 80 يوم', 'مدة البقاء < 85 يوم'],
+                datasets: [
+                    {
+                        label: '1446',
+                        data: [18659, 5614, 1190],
+                        backgroundColor: '#EAE7E2',
+                        borderRadius: 4,
+                        barThickness: 35
+                    },
+                    {
+                        label: '1447',
+                        data: [21859, 7812, 2803],
+                        backgroundColor: '#D6A461',
+                        borderRadius: 4,
+                        barThickness: 35
+                    }
+                ]
+            },
+            options: {
+                animation: false,
+                responsive: true,
+                maintainAspectRatio: false,
+                layout: { padding: { top: 40 } },
+                plugins: {
+                    legend: { display: false },
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'top',
+                        offset: 4,
+                        textAlign: 'center',
+                        formatter: (val) => val.toLocaleString('en-US'),
+                        font: { weight: 'bold', size: 10 },
+                        color: (context) => context.datasetIndex === 0 ? '#A8A29E' : '#D6A461'
+                    }
+                },
+                scales: {
+                    y: { display: false, grace: '20%' },
+                    x: {
+                        grid: { display: false },
+                        border: { display: false },
+                        ticks: { font: { weight: 'bold', size: 11 }, color: '#2D2D2D' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
